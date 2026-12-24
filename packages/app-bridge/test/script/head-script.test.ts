@@ -17,7 +17,7 @@ interface Frame {
 	window: Record<string, any>;
 	fetchCalls: { input: unknown; headers: Headers }[];
 	posted: { message: any; targetOrigin: string }[];
-	replaceState: ReturnType<typeof vi.fn<[unknown, string, string], void>>;
+	replaceState: unknown;
 	deliver(data: unknown, origin?: string, source?: unknown): void;
 	reply(token: string, origin?: string): void;
 }

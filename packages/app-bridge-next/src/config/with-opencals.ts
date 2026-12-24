@@ -13,7 +13,7 @@ const REACT_ENTRIES = ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev
  * - no incoming request logging: the first document's URL carries a session token (`id_token`);
  * - under `next dev`, the host of `APP_BASE_URL` in `allowedDevOrigins` when the app is served from a public tunnel,
  *   so the dashboard frame can load the dev server's scripts through it;
- * - while `@opencals/*` packages are linked from other checkouts (before they are published), a Turbopack and
+ * - while `@opencals/*` packages are linked from local checkouts, a Turbopack and
  *   tracing root that holds them, and React resolved from the app. Installed packages need neither.
  *
  * @example

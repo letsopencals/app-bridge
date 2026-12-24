@@ -1,8 +1,8 @@
 import { defineConfig } from 'tsdown';
 
 // One output file per source file, JS and declarations alike, so dist mirrors src and the react entry keeps its
-// 'use client' line at the top. Relative imports are written without an extension in src (the dashboard's bundler
-// reads src directly); the build writes them as "./get-session.js". The frame runtime (src/script/runtime) is not
+// 'use client' line at the top. Relative imports are written without an extension in src (a
+// bundler can read src directly); the build writes them as "./get-session.js". The frame runtime (src/script/runtime) is not
 // an entry: scripts/build-runtime.mjs compiles it into the string module the head script inlines.
 export default defineConfig({
 	entry: ['src/protocol/index.ts', 'src/host/index.ts', 'src/script/index.ts', 'src/server/index.ts', 'src/react/index.ts'],

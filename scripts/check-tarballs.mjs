@@ -23,8 +23,14 @@ const work = realpathSync(mkdtempSync(join(tmpdir(), 'check-tarballs-')));
 const repo = join(work, 'repo');
 const adminSdk = process.env.ADMIN_SDK_TARBALL ? [process.env.ADMIN_SDK_TARBALL] : [];
 
+/** Runs a command and returns its output, which is printed only when the command fails. */
 function run(command, args, options = {}) {
-	return execFileSync(command, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...options });
+	try {
+		return execFileSync(command, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...options });
+	} catch (error) {
+		console.error(error.stdout);
+		throw error;
+	}
 }
 
 function step(title) {
@@ -86,8 +92,10 @@ function inspect({ name, tarball, dir, source, manifest }) {
 	check(missing.length === 0, `every export is in the tarball ${missing}`);
 
 	const bin = join(repo, 'node_modules/.bin');
-	run(join(bin, 'publint'), ['run', tarball, '--strict'], { stdio: 'inherit' });
-	run(join(bin, 'attw'), [tarball, '--profile', 'esm-only', '--format', 'ascii'], { stdio: 'inherit' });
+	run(join(bin, 'publint'), ['run', tarball, '--strict']);
+	console.log('  ok: publint');
+	run(join(bin, 'attw'), [tarball, '--profile', 'esm-only', '--format', 'ascii']);
+	console.log('  ok: are-the-types-wrong');
 }
 
 function entriesOf({ manifest }) {
@@ -185,14 +193,14 @@ async function buildAndOpen(app, { name, source }, opencals) {
 		OPENCALS_TOKEN_KEY: Buffer.alloc(32).toString('base64'),
 	};
 	run('npx', ['next', 'typegen'], { cwd: app, env });
-	run('npx', ['tsc', '--noEmit'], { cwd: app, stdio: 'inherit' });
+	run('npx', ['tsc', '--noEmit'], { cwd: app });
 	console.log('  ok: typecheck');
 	run('npx', ['next', 'build'], { cwd: app, env });
 	console.log('  ok: next build');
 
 	const port = await freePort();
 	const url = `http://127.0.0.1:${port}/`;
-	const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(port)], { cwd: app, env, stdio: 'inherit' });
+	const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(port)], { cwd: app, env, stdio: ['ignore', 'ignore', 'inherit'] });
 	try {
 		const signedOut = await waitFor(url, server);
 		check((await signedOut.text()).includes('Open this app from your Opencals dashboard.'), 'without a token the page asks to open it from the dashboard');
@@ -202,7 +210,7 @@ async function buildAndOpen(app, { name, source }, opencals) {
 		const html = await signedIn.text();
 		check(signedIn.status === 200, 'with a signed token the page answers 200');
 		check(html.includes(HEADINGS[name]), `it shows ${HEADINGS[name]}`);
-		check(html.indexOf('__opencalsBridge') < html.indexOf('src="/_next'), 'the head script comes before the app\'s scripts');
+		check(html.split('</head>')[0].includes('__opencalsBridge'), 'the head script is in <head>');
 	} finally {
 		server.kill();
 		await new Promise((resolve) => (server.exitCode === null && server.signalCode === null ? server.once('exit', resolve) : resolve()));

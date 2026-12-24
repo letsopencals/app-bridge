@@ -63,6 +63,8 @@ import { withOpencals } from '@opencals/app-bridge-next/config';
 export default withOpencals({});
 ```
 
+When you develop through a public tunnel, set `APP_BASE_URL` to the tunnel's address (`APP_BASE_URL=https://my-tunnel.example.com npm run dev`). `withOpencals` then lets the dashboard load the dev server's scripts through it. It isn't needed for `localhost` or in production.
+
 `app/layout.tsx`:
 
 ```tsx title="app/layout.tsx"

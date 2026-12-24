@@ -1,0 +1,48 @@
+{
+	"name": "@opencals/app-bridge",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Connects an app embedded in the Opencals dashboard to the dashboard around it: session tokens, messages and the frame script",
+	"keywords": ["opencals", "booking", "embedded-app", "app-bridge"],
+	"license": "MIT",
+	"homepage": "https://github.com/letsopencals/app-bridge/tree/main/packages/app-bridge#readme",
+	"bugs": "https://github.com/letsopencals/app-bridge/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/letsopencals/app-bridge.git",
+		"directory": "packages/app-bridge"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"engines": {
+		"node": ">=20"
+	},
+	"files": ["dist", "CHANGELOG.md"],
+	"exports": {
+		"./protocol": { "types": "./dist/protocol/index.d.ts", "default": "./dist/protocol/index.js" },
+		"./host": { "types": "./dist/host/index.d.ts", "default": "./dist/host/index.js" },
+		"./script": { "types": "./dist/script/index.d.ts", "default": "./dist/script/index.js" },
+		"./server": { "types": "./dist/server/index.d.ts", "default": "./dist/server/index.js" },
+		"./react": { "types": "./dist/react/index.d.ts", "default": "./dist/react/index.js" },
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"build:runtime": "node scripts/build-runtime.mjs",
+		"prebuild": "node scripts/build-runtime.mjs --check",
+		"build": "tsdown",
+		"typecheck": "tsc -p tsconfig.json",
+		"prepack": "npm run build"
+	},
+	"dependencies": {
+		"jose": "^5.9.6"
+	},
+	"peerDependencies": {
+		"react": ">=18.0.0"
+	},
+	"peerDependenciesMeta": {
+		"react": { "optional": true }
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}

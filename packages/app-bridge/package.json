@@ -1,7 +1,6 @@
 {
 	"name": "@opencals/app-bridge",
 	"version": "0.1.0",
-	"private": true,
 	"description": "Connects an app embedded in the Opencals dashboard to the dashboard around it: session tokens, messages and the frame script",
 	"keywords": ["opencals", "booking", "embedded-app", "app-bridge"],
 	"license": "MIT",

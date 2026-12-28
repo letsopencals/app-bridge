@@ -1,7 +1,6 @@
 {
 	"name": "@opencals/app-bridge-next",
 	"version": "0.1.0",
-	"private": true,
 	"description": "The Next.js layer of an app embedded in the Opencals dashboard: one config, the frame proxy, session and Admin API access, server actions, webhooks and the OAuth consent popup",
 	"keywords": ["opencals", "booking", "embedded-app", "app-bridge", "nextjs"],
 	"license": "MIT",

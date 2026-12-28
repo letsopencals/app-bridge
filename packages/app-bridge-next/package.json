@@ -1,6 +1,6 @@
 {
 	"name": "@opencals/app-bridge-next",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "The Next.js layer of an app embedded in the Opencals dashboard: one config, the frame proxy, session and Admin API access, server actions, webhooks and the OAuth consent popup",
 	"keywords": ["opencals", "booking", "embedded-app", "app-bridge", "nextjs"],
 	"license": "MIT",
@@ -25,6 +25,7 @@
 		"./oauth-popup": { "types": "./dist/oauth-popup/index.d.ts", "default": "./dist/oauth-popup/index.js" },
 		"./storage/memory": { "types": "./dist/storage/memory/index.d.ts", "default": "./dist/storage/memory/index.js" },
 		"./storage/envelope": { "types": "./dist/storage/envelope/index.d.ts", "default": "./dist/storage/envelope/index.js" },
+		"./webhooks": { "types": "./dist/webhooks/index.d.ts", "default": "./dist/webhooks/index.js" },
 		"./config": { "types": "./dist/config/index.d.ts", "default": "./dist/config/index.js" },
 		"./testing": { "types": "./dist/testing/index.d.ts", "default": "./dist/testing/index.js" },
 		"./package.json": "./package.json"
